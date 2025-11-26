@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 10 Quizzes - Final Test Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font (Used as the primary "good font") -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Define the primary neon color */
+        :root {
+            --neon-sky: #38bdf8; /* sky-400 */
+            --bg-color: #020617; /* Slate 950 */
+        }
+        
+        /* 0. Global & Animated Background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color); 
+            color: #e2e8f0; /* Slate 200 - Light Text */
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            position: relative;
+        }
+
+        /* Subtle Animated Grid Background */
+        .animated-grid-bg::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Creating a subtle grid pattern */
+            background: 
+                linear-gradient(to right, #0d1222 1px, transparent 1px),
+                linear-gradient(to bottom, #0d1222 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.15;
+            z-index: -1;
+            animation: grid-scroll 60s linear infinite;
+        }
+
+        @keyframes grid-scroll {
+            from { background-position: 0 0; }
+            to { background-position: -50px -50px; } /* Scrolls the grid pattern slowly */
+        }
+        
+        /* 1. Main Console Card */
+        .test-console-card {
+            background-color: #0f172a; 
+            border: 2px solid var(--neon-sky);
+            box-shadow: 
+                0 0 50px rgba(56, 189, 248, 0.45), /* Main outer glow */
+                0 0 10px rgba(255, 255, 255, 0.2) inset; /* Inner light effect */
+            
+            /* Cinematic entrance */
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: console-load 1s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+            flex-shrink: 0;
+        }
+
+        @keyframes console-load {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Header Glow */
+        .console-header-text {
+            text-shadow: 0 0 15px var(--neon-sky);
+        }
+
+        /* 3. Deadline Timer Effect */
+        .deadline-timer {
+            background-color: #1e293b; /* Slate 800 */
+            border: 1px solid #dc2626; /* Red 600 */
+            box-shadow: 0 0 15px #f87171; /* Red glow */
+            animation: deadline-pulse 1.5s infinite;
+        }
+
+        @keyframes deadline-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+
+        /* 4. Test Buttons (Neon Action) */
+        .test-action-button {
+            transition: all 0.2s ease-in-out;
+            font-weight: 800;
+        }
+        .test-action-button:hover {
+            transform: scale(1.05) translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* Biology Button Glow (Green) */
+        .bio-btn-glow {
+            box-shadow: 0 0 15px rgba(52, 211, 153, 0.7); /* green-400 */
+        }
+
+        /* Chemistry Button Glow (Yellow) */
+        .chem-btn-glow {
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.7); /* yellow-400 */
+        }
+        
+        /* Utility for icon color consistency */
+        .icon-color {
+            fill: currentColor;
+        }
+        
+        /* 5. Responsive Optimization */
+        @media (max-width: 640px) {
+            .test-console-card {
+                padding: 1rem; /* Tighter padding for mobile */
+            }
+            .console-header-text {
+                font-size: 2rem; /* text-4xl equivalent on mobile */
+            }
+            .test-action-button {
+                font-size: 1rem; /* Smaller button text on mobile */
+            }
+            /* Adjust centering on small screens to allow scrolling */
+            body {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+                align-items: flex-start;
+            }
+        }
+        @media (min-width: 641px) and (max-width: 1024px) {
+             /* Adjust padding for tablet view */
+             .test-console-card {
+                padding: 2.5rem;
+             }
+        }
+
+    </style>
+</head>
+<body class="antialiased animated-grid-bg">
+
+    <!-- Day 10 Test Console Card -->
+    <div class="max-w-3xl w-full test-console-card p-8 md:p-12 rounded-3xl text-center">
+        
+        <!-- Main Header -->
+        <header class="mb-10 pb-6 border-b border-sky-600/50">
+            <p class="text-4xl sm:text-5xl font-extrabold text-sky-400 console-header-text tracking-wider">
+                DAY 10 – QUIZ CHALLENGE
+            </p>
+            <p class="text-xl text-gray-400 mt-2">Activate Test Modules Below</p>
+        </header>
+        
+        <!-- Deadline Timer (Updated text to TONIGHT) -->
+        <div class="deadline-timer text-center p-4 rounded-xl mb-10 mx-auto max-w-sm">
+            <p class="text-lg font-bold text-red-500 tracking-wider">
+                FINAL DEADLINE!
+            </p>
+            <p class="text-3xl font-extrabold text-white">
+                11:00 PM <span class="text-red-400">TONIGHT</span>
+            </p>
+        </div>
+        
+        <!-- Test Modules Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Module 1: Biology (Green Theme) - Updated Link -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-green-500/30 flex flex-col items-start text-left">
+                <p class="text-2xl font-extrabold text-green-400 mb-2 flex items-center">
+                    <svg class="w-6 h-6 mr-2 icon-color" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.832 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.168 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
+                    Biology – Coordination & Control
+                </p>
+                <p class="text-sm text-gray-400 mb-6 flex-grow">
+                    High-yield test covering nervous and hormonal systems, reflexes, and homeostasis.
+                </p>
+                <!-- Action Button 1 - CORRECT LINK -->
+                <a href="https://forms.gle/kw9EGCacZuKpBM5KA" target="_blank" class="test-action-button bio-btn-glow w-full px-8 py-3 rounded-full text-gray-900 bg-green-400 hover:bg-green-300">
+                    ACTIVATE QUIZ
+                </a>
+            </div>
+            
+            <!-- Module 2: Chemistry (Yellow Theme) - Updated Link -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-yellow-500/30 flex flex-col items-start text-left">
+                <p class="text-2xl font-extrabold text-yellow-400 mb-2 flex items-center">
+                    <svg class="w-6 h-6 mr-2 icon-color" viewBox="0 0 24 24"><path d="M12 14c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM4 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm16 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM4 4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM20 4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM4 20c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM20 20c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    Chemistry – Hydrocarbons
+                </p>
+                <p class="text-sm text-gray-400 mb-6 flex-grow">
+                    Test your mastery over Alkanes, Alkenes, and Alkynes, including their reactions and nomenclature.
+                </p>
+                <!-- Action Button 2 - CORRECT LINK -->
+                <a href="https://forms.gle/AJErZTfLAxAdRXoE8" target="_blank" class="test-action-button chem-btn-glow w-full px-8 py-3 rounded-full text-gray-900 bg-yellow-400 hover:bg-yellow-300">
+                    ACTIVATE QUIZ
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer Callout (Fixed Redirect Link) -->
+        <div class="mt-10 pt-4 border-t border-sky-600/50">
+             <p class="text-lg font-bold text-sky-400">
+                Success Status: <span class="text-white">Prep Regularity Maintained</span> ✅
+            </p>
+            <!-- CORRECTED/CONFIRMED RETURN LINK -->
+            <a href="https://examifybyfaizan.vercel.app/" class="mt-4 text-sm font-medium text-gray-500 hover:text-sky-300 inline-block transition duration-300">
+                ← Return to EXAMIFY Console
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
